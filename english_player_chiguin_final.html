@@ -1,0 +1,301 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1.25rem;border-radius:var(--border-radius-lg);transition:background 0.3s}
+.wrap.dark{background:#0a0a0a}
+.wrap.light{background:#EEEDFE}
+.hero{border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;transition:background 0.3s,border-color 0.3s;border:0.5px solid}
+.dark .hero{background:#1a1040;border-color:#3C3489}
+.light .hero{background:#CECBF6;border-color:#AFA9EC}
+.hero-left h2{font-size:17px;font-weight:500;margin-bottom:2px}
+.dark .hero-left h2{color:#CECBF6}
+.light .hero-left h2{color:#26215C}
+.hero-left p{font-size:12px}
+.dark .hero-left p{color:#7F77DD}
+.light .hero-left p{color:#534AB7}
+.hero-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.by-badge{font-size:11px;font-weight:500;padding:4px 12px;border-radius:99px;letter-spacing:0.04em}
+.dark .by-badge{color:#CECBF6;background:#3C3489}
+.light .by-badge{color:#26215C;background:#AFA9EC}
+.theme-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 12px;border-radius:99px;cursor:pointer;border:0.5px solid;transition:background 0.3s,color 0.3s,border-color 0.3s}
+.dark .theme-toggle{background:#26215C;color:#CECBF6;border-color:#534AB7}
+.light .theme-toggle{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s,color 0.2s,border-color 0.2s;border:0.5px solid}
+.btn:disabled{opacity:0.35;cursor:default}
+.dark .btn-play{background:#1a1040;color:#AFA9EC;border-color:#534AB7}
+.dark .btn-play:hover{background:#26215C}
+.dark .btn-play.running{background:#534AB7;color:#EEEDFE;border-color:#7F77DD}
+.light .btn-play{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.light .btn-play:hover{background:#CECBF6}
+.light .btn-play.running{background:#534AB7;color:#EEEDFE;border-color:#3C3489}
+.dark .btn-stop{background:#1a0808;color:#F0997B;border-color:#993C1D}
+.dark .btn-stop:hover{background:#4A1B0C}
+.light .btn-stop{background:#FAECE7;color:#712B13;border-color:#F0997B}
+.light .btn-stop:hover{background:#F5C4B3}
+.speed-row{display:flex;align-items:center;gap:8px}
+.speed-row label{font-size:13px}
+.dark .speed-row label{color:#7F77DD}
+.light .speed-row label{color:#534AB7}
+.speed-row select{font-size:13px;padding:6px 10px;border-radius:var(--border-radius-md);cursor:pointer;border:0.5px solid}
+.dark .speed-row select{background:#1a1040;color:#CECBF6;border-color:#534AB7}
+.light .speed-row select{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.status{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;font-size:13px;min-height:38px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:0.5px solid}
+.dark .status{background:#111;color:#7F77DD;border-color:#26215C}
+.light .status{background:#EEEDFE;color:#534AB7;border-color:#CECBF6}
+.loop-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 12px;border-radius:99px}
+.dark .loop-pill{background:#222;color:#555}
+.light .loop-pill{background:#CECBF6;color:#7F77DD}
+.loop-pill.on{background:#085041;color:#9FE1CB}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;margin:1.25rem 0 8px}
+.dark .section-label{color:#534AB7}
+.light .section-label{color:#7F77DD}
+.phrase-card{border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:8px;transition:border-color 0.2s,background 0.2s,opacity 0.3s;border:0.5px solid}
+.dark .phrase-card{background:#111;border-color:#26215C}
+.light .phrase-card{background:#fff;border-color:#CECBF6}
+.dark .phrase-card.active{background:#1a1040;border-color:#7F77DD}
+.light .phrase-card.active{background:#CECBF6;border-color:#7F77DD}
+.phrase-card.disabled-card{opacity:0.32}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-content{flex:1;min-width:0}
+.phrase-en{font-size:15px;font-weight:500;margin-bottom:3px}
+.dark .phrase-en{color:#CECBF6}
+.light .phrase-en{color:#26215C}
+.dark .phrase-card.active .phrase-en{color:#EEEDFE}
+.light .phrase-card.active .phrase-en{color:#26215C}
+.phrase-pron{font-size:13px;margin-bottom:2px}
+.dark .phrase-pron{color:#534AB7}
+.light .phrase-pron{color:#7F77DD}
+.phrase-es{font-size:12px}
+.dark .phrase-es{color:#444441}
+.light .phrase-es{color:#888780}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.dot{width:11px;height:11px;border-radius:50%;transition:background 0.2s,transform 0.1s;cursor:pointer;border:none;padding:0}
+.dot:hover{transform:scale(1.4)}
+.dark .dot{background:#222}
+.light .dot{background:#D3D1C7}
+.dot.filled{background:#7F77DD}
+.dot.current{background:#CECBF6;box-shadow:0 0 0 2px #534AB7}
+.toggle-btn{flex-shrink:0;width:36px;height:20px;border-radius:99px;border:none;cursor:pointer;position:relative;transition:background 0.25s;padding:0;margin-top:2px}
+.toggle-btn.on{background:#7F77DD}
+.toggle-btn.off{background:#444}
+.light .toggle-btn.off{background:#B4B2A9}
+.toggle-knob{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left 0.25s}
+.toggle-btn.on .toggle-knob{left:19px}
+.toggle-btn.off .toggle-knob{left:3px}
+.dots-hint{font-size:11px;margin-top:5px}
+.dark .dots-hint{color:#3C3489}
+.light .dots-hint{color:#AFA9EC}
+.cycle-note{font-size:12px;margin-top:4px;margin-bottom:1rem;min-height:16px}
+.dark .cycle-note{color:#534AB7}
+.light .cycle-note{color:#7F77DD}
+.footer{margin-top:1.5rem;padding-top:10px;display:flex;justify-content:flex-end;border-top:0.5px solid}
+.dark .footer{border-color:#26215C}
+.light .footer{border-color:#CECBF6}
+.footer span{font-size:11px;font-weight:500;letter-spacing:0.05em}
+.dark .footer span{color:#3C3489}
+.light .footer span{color:#AFA9EC}
+</style>
+
+<div class="wrap dark" id="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <h2>Preparacion para examen oral de ingles</h2>
+      <p>10 repeticiones por frase · bucle infinito hasta Stop</p>
+    </div>
+    <div class="hero-right">
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+        <i class="ti ti-sun" aria-hidden="true"></i> Modo claro
+      </button>
+      <div class="by-badge">by Chiguin</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-play" id="btnPlay" onclick="togglePlay()">
+      <i class="ti ti-player-play" aria-hidden="true"></i> Iniciar
+    </button>
+    <button class="btn btn-stop" id="btnStop" onclick="stopAll()" disabled>
+      <i class="ti ti-player-stop" aria-hidden="true"></i> Stop
+    </button>
+    <div class="speed-row">
+      <label for="spd">Velocidad</label>
+      <select id="spd" onchange="rate=parseFloat(this.value)">
+        <option value="0.7">Lenta 0.7×</option>
+        <option value="0.85" selected>Normal 0.85×</option>
+        <option value="1.0">Rapida 1.0×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="status" id="statusBar">
+    <span>Presiona Iniciar para comenzar</span>
+    <span class="loop-pill"><i class="ti ti-repeat" aria-hidden="true"></i> Bucle: off</span>
+  </div>
+  <div class="cycle-note" id="cycleNote"></div>
+  <div id="phraseList"></div>
+  <div class="footer"><span>made with love for Chiguin</span></div>
+</div>
+
+<script>
+const phrases=[
+  {cat:"Deportes",en:"Have you played any sports recently?",pron:"Jav iu pleid eni sports rísentli?",es:"Has practicado algun deporte recientemente?"},
+  {cat:"Deportes",en:"What did you play?",pron:"Uat did iu plei?",es:"Que jugaste?"},
+  {cat:"Deportes",en:"Who did you play it with?",pron:"Ju did iu plei it uiz?",es:"Con quien lo jugaste?"},
+  {cat:"Telefono",en:"Have you ever lost your phone?",pron:"Jav iu éver lost ior foun?",es:"Alguna vez has perdido tu telefono?"},
+  {cat:"Telefono",en:"Where did you lose it?",pron:"Uer did iu luz it?",es:"Donde lo perdiste?"},
+  {cat:"Telefono",en:"When did you find it?",pron:"Uen did iu faind it?",es:"Cuando lo encontraste?"},
+  {cat:"Compras online",en:"Yes, I have.",pron:"Ies, ai jav.",es:"Si."},
+  {cat:"Compras online",en:"I bought some clothes online last month.",pron:"Ai bot sam clóuz onlain last manz.",es:"Compre ropa por internet el mes pasado."},
+  {cat:"Compras online",en:"I bought it from Mercado Libre.",pron:"Ai bot it from Merkádo Líbre.",es:"La compre en Mercado Libre."},
+  {cat:"Pelo largo",en:"Yes, I have.",pron:"Ies, ai jav.",es:"Si."},
+  {cat:"Pelo largo",en:"I had it when I was in high school.",pron:"Ai jad it uen ai uoz in jai skul.",es:"Lo tenia cuando estaba en la ensenanza media."},
+  {cat:"Pelo largo",en:"Yes, I did. It looked very nice.",pron:"Ies, ai did. It lukt véri nais.",es:"Si. Se veia muy bonito."}
+];
+const REPS=10;
+let enabled=phrases.map(()=>true);
+let playing=false,cur=0,rep=0,cycles=0,rate=0.85,stopReq=false,isDark=true;
+let jumpTo=null;
+
+function toggleTheme(){
+  isDark=!isDark;
+  document.getElementById('wrap').className=isDark?'wrap dark':'wrap light';
+  document.getElementById('themeBtn').innerHTML=isDark?'<i class="ti ti-sun" aria-hidden="true"></i> Modo claro':'<i class="ti ti-moon" aria-hidden="true"></i> Modo oscuro';
+}
+
+function togglePhrase(i){
+  enabled[i]=!enabled[i];
+  const btn=document.getElementById(`tog-${i}`);
+  const card=document.getElementById(`card-${i}`);
+  btn.className=enabled[i]?'toggle-btn on':'toggle-btn off';
+  const base='phrase-card'+(i===cur&&playing?' active':'');
+  card.className=base+(enabled[i]?'':' disabled-card');
+}
+
+function jumpDot(phraseIdx, repIdx){
+  if(!playing)return;
+  jumpTo={phraseIdx, repIdx};
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function renderList(){
+  const list=document.getElementById('phraseList');
+  let lastCat='';
+  list.innerHTML=phrases.map((p,i)=>{
+    let sec='';
+    if(p.cat!==lastCat){lastCat=p.cat;sec=`<div class="section-label">${p.cat}</div>`;}
+    const dots=Array(REPS).fill(0).map((_,j)=>
+      `<button class="dot" id="dot-${i}-${j}" onclick="jumpDot(${i},${j})" aria-label="Ir a repeticion ${j+1}"></button>`
+    ).join('');
+    return `${sec}<div class="phrase-card" id="card-${i}">
+      <div class="card-top">
+        <div class="card-content">
+          <div class="phrase-en">${p.en}</div>
+          <div class="phrase-pron">${p.pron}</div>
+          <div class="phrase-es">${p.es}</div>
+          <div class="dots" id="dots-${i}">${dots}</div>
+          <div class="dots-hint" id="hint-${i}"></div>
+        </div>
+        <button class="toggle-btn on" id="tog-${i}" onclick="togglePhrase(${i})" aria-label="Activar o desactivar frase">
+          <div class="toggle-knob"></div>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function resetDots(){
+  phrases.forEach((_,i)=>{
+    for(let j=0;j<REPS;j++){const d=document.getElementById(`dot-${i}-${j}`);if(d)d.className='dot';}
+    const c=document.getElementById(`card-${i}`);
+    if(c)c.className='phrase-card'+(enabled[i]?'':' disabled-card');
+    const h=document.getElementById(`hint-${i}`);if(h)h.textContent='';
+  });
+}
+
+function updateUI(pi,ri){
+  phrases.forEach((_,i)=>{
+    const c=document.getElementById(`card-${i}`);
+    if(!c)return;
+    const base='phrase-card'+(enabled[i]?'':' disabled-card');
+    c.className=i===pi?base+' active':base;
+    const h=document.getElementById(`hint-${i}`);
+    if(h)h.textContent=i===pi?'Toca un punto para saltar':'';
+  });
+  for(let j=0;j<REPS;j++){
+    const d=document.getElementById(`dot-${pi}-${j}`);
+    if(!d)continue;
+    d.className=j<ri?'dot filled':j===ri?'dot current':'dot';
+  }
+  const p=phrases[pi];
+  document.getElementById('statusBar').innerHTML=`<span>Frase <b>${pi+1}/${phrases.length}</b> · Rep <b>${ri+1}/${REPS}</b> · ${p.en}</span><span class="loop-pill on"><i class="ti ti-repeat" aria-hidden="true"></i> Bucle: on</span>`;
+  if(cycles>0)document.getElementById('cycleNote').textContent=`Vuelta ${cycles} completada`;
+}
+
+function speak(text,cb){
+  if(!window.speechSynthesis){cb();return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=rate;
+  u.onend=cb;u.onerror=cb;
+  window.speechSynthesis.speak(u);
+}
+
+function playNext(){
+  if(stopReq){finish();return;}
+  if(jumpTo!==null){
+    cur=jumpTo.phraseIdx;
+    rep=jumpTo.repIdx;
+    jumpTo=null;
+  }
+  if(!enabled[cur]){
+    rep=0;cur=(cur+1)%phrases.length;
+    if(cur===0)cycles++;
+    setTimeout(playNext,0);return;
+  }
+  updateUI(cur,rep);
+  speak(phrases[cur].en,()=>{
+    if(stopReq){finish();return;}
+    if(jumpTo!==null){
+      cur=jumpTo.phraseIdx;rep=jumpTo.repIdx;jumpTo=null;
+      setTimeout(playNext,100);return;
+    }
+    const d=document.getElementById(`dot-${cur}-${rep}`);if(d)d.className='dot filled';
+    rep++;
+    if(rep>=REPS){
+      rep=0;cur++;
+      if(cur>=phrases.length){cycles++;cur=0;document.getElementById('cycleNote').textContent=`Vuelta ${cycles} completada`;}
+    }
+    setTimeout(playNext,350);
+  });
+}
+
+function togglePlay(){
+  if(playing)return;
+  playing=true;stopReq=false;cur=0;rep=0;cycles=0;jumpTo=null;
+  resetDots();
+  document.getElementById('btnPlay').disabled=true;
+  document.getElementById('btnPlay').className='btn btn-play running';
+  document.getElementById('btnPlay').innerHTML='<i class="ti ti-player-play" aria-hidden="true"></i> Reproduciendo...';
+  document.getElementById('btnStop').disabled=false;
+  playNext();
+}
+
+function stopAll(){stopReq=true;jumpTo=null;if(window.speechSynthesis)window.speechSynthesis.cancel();}
+
+function finish(){
+  playing=false;stopReq=false;
+  document.getElementById('btnPlay').disabled=false;
+  document.getElementById('btnPlay').className='btn btn-play';
+  document.getElementById('btnPlay').innerHTML='<i class="ti ti-player-play" aria-hidden="true"></i> Iniciar de nuevo';
+  document.getElementById('btnStop').disabled=true;
+  document.getElementById('statusBar').innerHTML=`<span>Detenido · <b>${cycles}</b> vuelta(s) completada(s)</span><span class="loop-pill"><i class="ti ti-repeat" aria-hidden="true"></i> Bucle: off</span>`;
+  phrases.forEach((_,i)=>{
+    const c=document.getElementById(`card-${i}`);
+    if(c)c.className='phrase-card'+(enabled[i]?'':' disabled-card');
+    const h=document.getElementById(`hint-${i}`);if(h)h.textContent='';
+  });
+}
+
+renderList();
+</script>
